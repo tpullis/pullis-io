@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "./theme/tokens.css";
+
+body {
+  background: var(--bg);
+  color: var(--terminal-green);
+  font-family: var(--font-pixel), monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: optimizeSpeed;
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* Typewriter cursor */
+.cursor {
+  opacity: 1;
+}
+
+.cursor.blink {
+  animation: blink 800ms step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor.blink {
+    animation: none;
+  }
+}
+
+/* Nav pill */
+.nav-bar {
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-pill);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  box-shadow: var(--nav-glow);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.nav-link {
+  color: var(--terminal-green);
+  text-decoration: none;
+  padding: var(--spacing-sm);
+  transition: text-shadow 200ms;
+}
+
+.nav-link:hover {
+  text-shadow: 0 0 8px var(--terminal-green);
+}
+
+.nav-sep {
+  color: var(--terminal-green-dim);
+  user-select: none;
+}
+
+.nav-prompt {
+  display: none;
+  color: var(--terminal-green-dim);
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    gap: 0;
+    white-space: normal;
+  }
+
+  .nav-sep {
+    display: none;
+  }
+
+  .nav-prompt {
+    display: inline;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .hero {
+    font-size: 1.5rem;
+  }
+
+  .hero-content {
+    align-items: flex-start;
+    padding: 0 var(--spacing-md);
+    width: 100%;
+  }
+
+  .hero-content .nav-bar {
+    margin-top: var(--spacing-lg);
+  }
+
+  .footnote {
+    position: static;
+    margin-top: var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+  }
+}
+
+/* Placeholder pages */
+.placeholder-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  font-size: 1.125rem;
+}
+
+/* Home hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  font-size: 2.25rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-content h1 {
+  margin: 0;
+}
+
+.hero-content .nav-bar {
+  margin-top: 50px;
+}
+
+/* Footnote */
+.footnote {
+  position: absolute;
+  bottom: 1.5rem;
+  font-size: 0.625rem;
+  color: var(--terminal-green-dim);
+}
+
+.footnote a {
+  color: var(--terminal-green);
+  text-decoration: none;
+}
+
+.footnote a:hover {
+  text-shadow: 0 0 8px var(--terminal-green);
+}
+
+/* Policy pages */
+.policy-page {
+  min-height: 100dvh;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.policy-header {
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid var(--section-border);
+  margin-bottom: var(--spacing-lg);
+}
+
+.policy-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.policy-subtitle {
+  color: var(--terminal-green-dim);
+  margin-top: var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.policy-date {
+  color: var(--terminal-green-dim);
+  margin-top: 0.25rem;
+  font-size: 0.625rem;
+}
+
+.policy-body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.policy-section {
+  background: var(--section-bg);
+  border: 1px solid var(--section-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.policy-section h2 {
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.policy-section p {
+  font-size: 0.6875rem;
+  line-height: 1.8;
+  color: var(--terminal-green);
+  margin-bottom: 0.75rem;
+}
+
+.policy-section p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-section ul {
+  padding-left: 1.4rem;
+  font-size: 0.6875rem;
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+
+.policy-section ul:last-child {
+  margin-bottom: 0;
+}
+
+.policy-section li {
+  margin-bottom: 0.4rem;
+}
+
+.policy-section a {
+  color: var(--terminal-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy-section a:hover {
+  text-shadow: 0 0 8px var(--terminal-green);
+}
+
+.policy-section strong {
+  color: var(--terminal-green);
+}
+
+.policy-footer {
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+  font-size: 0.6875rem;
+}
+
+.policy-footer a {
+  color: var(--terminal-green);
+  text-decoration: none;
+}
+
+.policy-footer a:hover {
+  text-shadow: 0 0 8px var(--terminal-green);
+}
+
+/* Contact page */
+.contact-page {
+  min-height: 100dvh;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.contact-body {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-body .policy-section {
+  width: 100%;
+}
+
+.contact-body .nav-bar {
+  margin-top: var(--spacing-lg);
+}
+
+/* Nutrition label */
+.nutrition-label {
+  background: var(--bg);
+  border: 2px solid var(--terminal-green);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  max-width: 380px;
+}
+
+.nutrition-label h3 {
+  font-size: 1rem;
+  border-bottom: 4px solid var(--terminal-green);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.nl-serving {
+  font-size: 0.5625rem;
+  border-bottom: 2px solid var(--terminal-green);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.6;
+}
+
+.nl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--section-border);
+  font-size: 0.5625rem;
+}
+
+.nl-row.nl-thick {
+  border-bottom: 3px solid var(--terminal-green);
+}
+
+.nl-label {
+  font-weight: 700;
+}
+
+.nl-row.nl-sub {
+  padding-left: 1.2rem;
+  color: var(--terminal-green-dim);
+}
+
+.nl-badge {
+  background: var(--terminal-green);
+  color: var(--bg);
+  border-radius: var(--radius-pill);
+  padding: 1px 10px;
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+.nl-badge.nl-none {
+  background: #166534;
+}
+
+.nl-footer {
+  font-size: 0.5rem;
+  color: var(--terminal-green-dim);
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}

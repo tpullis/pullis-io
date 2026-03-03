@@ -1,0 +1,15 @@
+:root {
+  --terminal-green: #00ff41;
+  --terminal-green-dim: #00ff4180;
+  --bg: #0a0a0a;
+  --nav-bg: #111111;
+  --nav-border: #00ff4133;
+  --nav-glow: 0 0 12px #00ff4122;
+  --radius-pill: 9999px;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --section-bg: #111111;
+  --section-border: #00ff4120;
+  --radius-md: 8px;
+}
